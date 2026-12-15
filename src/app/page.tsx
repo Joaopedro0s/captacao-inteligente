@@ -2,6 +2,7 @@ import Link from "next/link";
 import { AutomationPreview } from "@/components/AutomationPreview";
 import { DemoBanner } from "@/components/DemoBanner";
 import { Faq } from "@/components/Faq";
+import { HaloList } from "@/components/HaloList";
 import { HeroCascade, MaskedWords } from "@/components/HeroCascade";
 import {
   IconClassify,
@@ -204,13 +205,13 @@ export default function Home() {
             <h2 id="servicos-titulo" className={`mt-3 ${h2}`}>
               Serviços
             </h2>
-            <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <HaloList className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {services.map((s) => {
                 const Icon = s.icon;
                 return (
                   <li
                     key={s.name}
-                    className="rounded-xl border border-line bg-surface p-7 transition-colors hover:border-line-strong"
+                    className="halo rounded-xl border border-line bg-surface p-7 transition-colors hover:border-line-strong"
                   >
                     <Icon className="size-6 text-muted" />
                     <h3 className="mt-6 text-lg font-medium">{s.name}</h3>
@@ -218,7 +219,7 @@ export default function Home() {
                   </li>
                 );
               })}
-            </ul>
+            </HaloList>
           </div>
         </section>
 
