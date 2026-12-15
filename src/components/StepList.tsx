@@ -15,7 +15,8 @@ const STATUS = {
 } as const;
 
 /** Linha do tempo das etapas como stepper vertical. Texto puro: o React escapa tudo que vem do banco. */
-export function StepList({ steps }: { steps: Step[] }) {
+/** `animated`: a linha entre as etapas se desenha (stroke-dashoffset) quando a etapa de cima conclui. */
+export function StepList({ steps, animated = false }: { steps: Step[]; animated?: boolean }) {
   return (
     <ol className="text-sm">
       {steps.map((step, i) => {
@@ -25,6 +26,25 @@ export function StepList({ steps }: { steps: Step[] }) {
         return (
           <li key={step.key} className="relative flex gap-3 pb-4 last:pb-0">
             {!last && <span aria-hidden="true" className="absolute left-[11px] top-7 bottom-1 w-px bg-line" />}
+            {!last && animated && (
+              <span aria-hidden="true" className="absolute left-[11px] top-7 bottom-1 w-px text-accent">
+                <svg className="block size-full overflow-visible" viewBox="0 0 1 1" preserveAspectRatio="none">
+                  <line
+                    x1="0.5"
+                    y1="0"
+                    x2="0.5"
+                    y2="1"
+                    pathLength={1}
+                    stroke="currentColor"
+                    strokeWidth={1}
+                    vectorEffect="non-scaling-stroke"
+                    strokeDasharray={1}
+                    strokeDashoffset={step.status === "ok" ? 0 : 1}
+                    className="transition-[stroke-dashoffset] duration-500 ease-out"
+                  />
+                </svg>
+              </span>
+            )}
             <span
               aria-hidden="true"
               className={`relative grid size-6 shrink-0 place-items-center rounded-full border bg-surface-2 transition-colors duration-300 ${s.dot}`}
