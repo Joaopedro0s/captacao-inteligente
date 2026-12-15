@@ -57,6 +57,39 @@ body {
   outline-offset: 2px;
 }
 
+/* Hero em cascata (components/HeroCascade.tsx). Só com movimento liberado; senão o conteúdo já nasce visível. */
+.line-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* folga para acentos e descendentes não serem cortados */
+  padding-block: 0.08em;
+  margin-block: -0.08em;
+}
+.line-word {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cascade [data-cascade] {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  .cascade .line-word {
+    transform: translateY(110%);
+  }
+  .cascade.is-ready :is([data-cascade], .line-word) {
+    opacity: 1;
+    transform: none;
+    /* cores mantêm o hover dos botões (transition-colors), sem atraso */
+    transition:
+      opacity 600ms ease-out calc(var(--i, 0) * 70ms),
+      transform 700ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 70ms),
+      color 150ms,
+      background-color 150ms,
+      border-color 150ms;
+  }
+}
+
 /* Etapa em execução na prévia da automação: pulso curto, desligado com movimento reduzido. */
 @keyframes step-pulse {
   0%,
