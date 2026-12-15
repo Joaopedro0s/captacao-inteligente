@@ -2,6 +2,8 @@ import Link from "next/link";
 import { AutomationPreview } from "@/components/AutomationPreview";
 import { DemoBanner } from "@/components/DemoBanner";
 import { Faq } from "@/components/Faq";
+import { HaloList } from "@/components/HaloList";
+import { HeroCascade, MaskedWords } from "@/components/HeroCascade";
 import {
   IconClassify,
   IconDatabase,
@@ -130,30 +132,37 @@ export default function Home() {
 
       <main id="conteudo" tabIndex={-1} className="flex-1 focus:outline-none">
         <section className={`${container} grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-2 lg:gap-16`}>
-          <div>
-            <p className={eyebrow}>Estética automotiva · São Paulo</p>
-            <h1 className="mt-4 font-display text-6xl uppercase leading-[0.92] tracking-wide sm:text-7xl">
-              Cuidado técnico para a pintura e o interior do seu carro
+          <HeroCascade>
+            <p data-cascade className={eyebrow}>
+              Estética automotiva · São Paulo
+            </p>
+            <h1
+              aria-label="Cuidado técnico para a pintura e o interior do seu carro"
+              className="mt-4 font-display text-6xl uppercase leading-[0.92] tracking-wide sm:text-7xl"
+            >
+              <MaskedWords text="Cuidado técnico para a pintura e o interior do seu carro" />
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-muted">
+            <p data-cascade className="mt-6 max-w-xl text-lg text-muted">
               Lavagem detalhada, polimento, vitrificação e higienização feitos com método. Peça um orçamento e receba
               uma resposta em minutos, inclusive fora do horário comercial.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
               <a
+                data-cascade
                 href="#orcamento"
                 className="rounded-lg bg-accent px-6 py-3.5 font-medium text-accent-ink transition-colors hover:bg-accent-hover"
               >
                 Pedir orçamento
               </a>
               <Link
+                data-cascade
                 href="/demo/leads"
                 className="rounded-lg border border-line-strong px-6 py-3.5 font-medium transition-colors hover:border-accent"
               >
                 Ver a automação ao vivo
               </Link>
             </div>
-          </div>
+          </HeroCascade>
           <AutomationPreview />
         </section>
 
@@ -196,13 +205,13 @@ export default function Home() {
             <h2 id="servicos-titulo" className={`mt-3 ${h2}`}>
               Serviços
             </h2>
-            <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <HaloList className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {services.map((s) => {
                 const Icon = s.icon;
                 return (
                   <li
                     key={s.name}
-                    className="rounded-xl border border-line bg-surface p-7 transition-colors hover:border-line-strong"
+                    className="halo rounded-xl border border-line bg-surface p-7 transition-colors hover:border-line-strong"
                   >
                     <Icon className="size-6 text-muted" />
                     <h3 className="mt-6 text-lg font-medium">{s.name}</h3>
@@ -210,7 +219,7 @@ export default function Home() {
                   </li>
                 );
               })}
-            </ul>
+            </HaloList>
           </div>
         </section>
 
