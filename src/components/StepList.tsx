@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import type { Step } from "@/lib/types";
 import { IconCheck, IconMinus, IconX } from "./Icons";
 
@@ -55,7 +58,12 @@ export function StepList({ steps, animated = false }: { steps: Step[]; animated?
               <div className="flex flex-wrap items-baseline gap-x-2">
                 <span className={step.status === "pendente" ? "text-muted" : "text-text"}>{step.label}</span>
                 <span className={`text-xs ${s.label}`}>{step.status === "ok" && step.fallback ? "ok (padrão)" : s.text}</span>
-                {step.ms > 0 && <span className="ml-auto font-mono text-xs text-muted">{step.ms} ms</span>}
+                {step.ms > 0 &&
+                  (animated ? (
+                    <CountMs ms={step.ms} />
+                  ) : (
+                    <span className="ml-auto font-mono text-xs tabular-nums text-muted">{step.ms} ms</span>
+                  ))}
               </div>
               {step.detail && <p className="mt-0.5 break-words text-xs text-muted">{step.detail}</p>}
             </div>
@@ -63,5 +71,28 @@ export function StepList({ steps, animated = false }: { steps: Step[]; animated?
         );
       })}
     </ol>
+  );
+}
+
+/** Conta de 0 até `ms` em 400 ms ao aparecer (sem animação com movimento reduzido). */
+function CountMs({ ms }: { ms: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const start = performance.now();
+    let frame = requestAnimationFrame(function tick(now) {
+      const t = Math.min((now - start) / 400, 1);
+      el.textContent = `${Math.round(ms * (1 - (1 - t) ** 3))} ms`;
+      if (t < 1) frame = requestAnimationFrame(tick);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [ms]);
+
+  return (
+    <span ref={ref} className="ml-auto font-mono text-xs tabular-nums text-muted">
+      {ms} ms
+    </span>
   );
 }
